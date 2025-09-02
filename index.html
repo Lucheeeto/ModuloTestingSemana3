@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha Médica</title>
+    <link rel="stylesheet" href="estilos.css"> <!-- aca cargamos el css para los estilos -->
+</head>
+<body>
+    <h1>Ficha Médica</h1> <!-- titulo principal de la pagina -->
+
+    <form id="fichaForm" autocomplete="off"> <!-- formulario donde ingresan los datos -->
+        <fieldset>
+            <legend>Datos Personales</legend> <!-- titulo del bloque de datos -->
+
+            <label for="rut">RUT:</label> <!-- etiqueta para el rut -->
+            <input type="text" id="rut" name="rut" required placeholder="Ej: 12.345.678-9"> <!-- campo para ingresar el rut --><br>
+
+            <label for="nombres">Nombres:</label> <!-- etiqueta para nombres -->
+            <input type="text" id="nombres" name="nombres" required> <!-- campo para ingresar nombres --><br>
+
+            <label for="apellidos">Apellidos:</label> <!-- etiqueta para apellidos -->
+            <input type="text" id="apellidos" name="apellidos" required> <!-- campo para ingresar apellidos --><br>
+
+            <label for="direccion">Dirección:</label> <!-- etiqueta para direccion -->
+            <input type="text" id="direccion" name="direccion" required> <!-- campo para ingresar direccion --><br>
+
+            <label for="ciudad">Ciudad:</label> <!-- etiqueta para ciudad -->
+            <input type="text" id="ciudad" name="ciudad" required> <!-- campo para ingresar ciudad --><br>
+
+            <label for="telefono">Teléfono:</label> <!-- etiqueta para telefono -->
+            <input type="tel" id="telefono" name="telefono" required placeholder="Ej: +56912345678" autocomplete="off" inputmode="tel"> <!-- campo para ingresar telefono --><br>
+
+            <label for="email">Email:</label> <!-- etiqueta para email -->
+            <input type="email" id="email" name="email" required> <!-- campo para ingresar email --><br>
+
+            <label for="fechaNacimiento">Fecha de Nacimiento:</label> <!-- etiqueta para fecha de nacimiento -->
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" required> <!-- campo para elegir fecha --><br>
+
+            <label for="estadoCivil">Estado Civil:</label> <!-- etiqueta para estado civil -->
+            <select id="estadoCivil" name="estadoCivil" required> <!-- lista desplegable de estado civil -->
+                <option value="">Seleccione</option> <!-- opcion vacia para obligar a elegir -->
+                <option value="Soltero/a">Soltero/a</option>
+                <option value="Casado/a">Casado/a</option>
+                <option value="Viudo/a">Viudo/a</option>
+                <option value="Divorciado/a">Divorciado/a</option>
+            </select> <!-- fin de lista estado civil --><br>
+
+            <label for="comentarios">Comentarios:</label> <!-- etiqueta para comentarios -->
+            <textarea id="comentarios" name="comentarios" rows="3"></textarea> <!-- campo para escribir comentarios --><br>
+        </fieldset>
+
+        <button type="submit">Guardar</button> <!-- boton para guardar los datos -->
+        <button type="reset">Limpiar</button> <!-- boton para limpiar el formulario -->
+        <button type="button" id="cerrarBtn">Cerrar</button> <!-- boton para cerrar o salir de la pagina -->
+    </form>
+
+    <h2>Buscar por Apellido</h2> <!-- titulo seccion de busqueda -->
+
+    <div class="buscar-contenedor"> <!-- contenedor del buscador -->
+        <input type="text" id="buscarApellido" placeholder="Ingrese apellido"> <!-- campo para escribir apellido a buscar -->
+        <button type="button" id="buscarBtn">Buscar</button> <!-- boton para iniciar busqueda -->
+    </div>
+
+    <div id="resultados"></div> <!-- aqui aparecen los resultados de la busqueda -->
+
+    <script src="script.js"></script> <!-- aca conectamos el archivo js con la logica -->
+</body>
+</html>

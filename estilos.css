@@ -1,0 +1,213 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;/*fuente principal para todo el sitio*/
+    background: #f4f6fb;/*color de fondo clarito*/
+    margin: 0;/*sacamos margenes por defecto*/
+    padding: 0;/*sacamos relleno por defecto*/
+}
+
+h1, h2 {
+    text-align: center;/*centramos los titulos*/
+    color: #2c3e50;/*color oscuro para los titulos*/
+}
+
+form {
+    background: #fff;/*fondo blanco para el formulario*/
+    max-width: 500px;/*ancho maximo del formulario*/
+    margin: 30px auto;/*centrado con margen arriba y abajo*/
+    padding: 30px 40px 20px 40px;/*espaciado interno*/
+    border-radius: 10px;/*bordes redondeados*/
+    box-shadow: 0 4px 16px rgba(44, 62, 80, 0.08);/*sombra suave*/
+}
+
+fieldset {
+    border: none;/*sin borde*/
+    padding: 0;/*sin relleno*/
+    margin-bottom: 20px;/*espacio debajo del bloque*/
+}
+
+label {
+    display: block;/*cada etiqueta ocupa toda la linea*/
+    margin-top: 15px;/*espacio arriba*/
+    margin-bottom: 5px;/*espacio abajo*/
+    color: #34495e;/*color del texto*/
+    font-weight: 500;/*un poco mas gruesa la letra*/
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;/*ocupa todo el ancho disponible*/
+    padding: 10px;/*espaciado interno*/
+    border: 1px solid #d1d5db;/*borde gris claro*/
+    border-radius: 5px;/*bordes redondeados*/
+    font-size: 1em;/*tamaño de letra normal*/
+    background: #f9fafb;/*fondo gris muy claro*/
+    transition: border-color 0.2s, box-shadow 0.2s;/*animacion suave al enfocar*/
+    box-sizing: border-box;/*incluye borde y padding en el ancho total*/
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4f8cff;/*borde azul al enfocar*/
+    outline: none;/*sin borde por defecto*/
+    background: #fff;/*fondo blanco al enfocar*/
+    box-shadow: 0 0 6px rgba(79, 140, 255, 0.3);/*sombra azul suave*/
+}
+
+textarea {
+    resize: vertical;/*solo se puede cambiar el alto*/
+}
+
+button {
+    margin-top: 20px;/*espacio arriba*/
+    margin-right: 10px;/*espacio a la derecha*/
+    padding: 10px 22px;/*espaciado interno*/
+    border: none;/*sin borde*/
+    border-radius: 5px;/*bordes redondeados*/
+    background: #4f8cff;/*fondo azul*/
+    color: #fff;/*texto blanco*/
+    font-size: 1em;/*tamaño normal*/
+    font-weight: 600;/*letra mas gruesa*/
+    cursor: pointer;/*cursor de mano*/
+    transition: background 0.2s, transform 0.1s;/*animacion suave*/
+}
+
+button:hover {
+    background: #2563eb;/*azul mas oscuro al pasar el mouse*/
+    transform: translateY(-1px);/*efecto de levantarse un poco*/
+}
+
+button[type="reset"] {
+    background: #e1e4ea;/*gris claro para reset*/
+    color: #34495e;/*texto gris oscuro*/
+}
+
+button[type="reset"]:hover {
+    background: #cfd8dc;/*gris mas oscuro al pasar el mouse*/
+}
+
+button[type="button"]#cerrarBtn {
+    background: #ff5c5c;/*rojo para boton cerrar*/
+}
+
+button#cerrarBtn:hover {
+    background: #c0392b;/*rojo mas oscuro al pasar el mouse*/
+}
+
+/*buscador*/
+.buscar-contenedor {
+    display: flex;/*alineamos en fila*/
+    justify-content: center;/*centramos horizontal*/
+    align-items: center;/*centramos vertical*/
+    gap: 10px;/*espacio entre elementos*/
+    margin: 20px auto;/*margen arriba y abajo y centrado*/
+    max-width: 600px;/*ancho maximo*/
+    padding: 0 10px;/*espaciado lateral*/
+}
+
+#buscarApellido {
+    flex: 1;/*ocupa todo el espacio disponible*/
+    padding: 10px 14px;/*espaciado interno*/
+    border-radius: 999px;/*bordes super redondeados*/
+    border: 1px solid #d1d5db;/*borde gris claro*/
+    background: #fff;/*fondo blanco*/
+    box-shadow: 0 2px 10px rgba(44, 62, 80, 0.06);/*sombra suave*/
+    transition: box-shadow 0.2s, border-color 0.2s;/*animacion suave*/
+}
+
+#buscarApellido:focus {
+    border-color: #4f8cff;/*borde azul al enfocar*/
+    box-shadow: 0 4px 16px rgba(79, 140, 255, 0.18);/*sombra azul mas notoria*/
+    outline: none;/*sin borde por defecto*/
+}
+
+#buscarBtn {
+    border-radius: 999px;/*bordes super redondeados*/
+    padding: 10px 18px;/*espaciado interno*/
+}
+
+/*resultados*/
+#resultados {
+    max-width: 900px;/*ancho maximo*/
+    margin: 0 auto 30px;/*centrado y margen abajo*/
+    background: #fff;/*fondo blanco*/
+    border-radius: 8px;/*bordes redondeados*/
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.06);/*sombra suave*/
+    overflow-x: auto;/*scroll horizontal si se pasa de ancho*/
+}
+
+#resultados table {
+    width: 100%;/*tabla ocupa todo el ancho*/
+    border-collapse: collapse;/*bordes colapsados*/
+    display: block;/*modo bloque*/
+    overflow-x: auto;/*scroll horizontal*/
+}
+
+#resultados thead th,
+#resultados tbody td {
+    padding: 10px 12px;/*espaciado interno*/
+    border-bottom: 1px solid #eef2f7;/*linea separadora*/
+    text-align: left;/*texto alineado a la izquierda*/
+    vertical-align: top;/*alineado arriba*/
+}
+
+#resultados thead th {
+    background: #4f8cff;/*fondo azul para cabecera*/
+    color: #fff;/*texto blanco*/
+    font-weight: 600;/*letra mas gruesa*/
+    white-space: nowrap;/*no se parte el texto*/
+    position: sticky;/*cabecera fija al hacer scroll*/
+    top: 0;/*pegada arriba*/
+    z-index: 2;/*por encima del contenido*/
+}
+
+#resultados tbody tr:nth-child(even) {
+    background: #f8fafc;/*color alterno para filas pares*/
+}
+
+#resultados tbody tr:hover {
+    background: #eef4ff;/*color al pasar el mouse*/
+}
+
+#resultados tbody td {
+    word-break: break-word;/*rompe palabras largas*/
+}
+
+/*anchos minimos por columna*/
+#resultados th:nth-child(1),#resultados td:nth-child(1){min-width:120px;}
+#resultados th:nth-child(2),#resultados td:nth-child(2){min-width:150px;}
+#resultados th:nth-child(3),#resultados td:nth-child(3){min-width:180px;}
+#resultados th:nth-child(4),#resultados td:nth-child(4){min-width:180px;}
+#resultados th:nth-child(5),#resultados td:nth-child(5){min-width:180px;}
+#resultados th:nth-child(6),#resultados td:nth-child(6){min-width:180px;}
+#resultados th:nth-child(7),#resultados td:nth-child(7){min-width:180px;}
+#resultados th:nth-child(8),#resultados td:nth-child(8){min-width:180px;}
+#resultados th:nth-child(9),#resultados td:nth-child(9){min-width:180px;}
+#resultados th:nth-child(10),#resultados td:nth-child(10){min-width:180px;}
+#resultados th:nth-child(11),#resultados td:nth-child(11){min-width:100px;}
+
+/*boton eliminar*/
+.btn-eliminar {
+    background: #ff5c5c;/*rojo para boton eliminar*/
+    color: white;/*texto blanco*/
+    border: none;/*sin borde*/
+    padding: 6px 12px;/*espaciado interno*/
+    border-radius: 5px;/*bordes redondeados*/
+    cursor: pointer;/*cursor de mano*/
+    font-size: 0.9em;/*tamaño de letra un poquito mas chico*/
+    transition: background 0.2s;/*animacion suave*/
+}
+
+.btn-eliminar:hover {
+    background: #c0392b;/*rojo mas oscuro al pasar el mouse*/
+}
+
+/*responsive*/
+@media (max-width: 600px) {
+    form,#resultados {max-width:95vw;padding:15px;}
+    #resultados table {font-size:0.9em;}
+}
