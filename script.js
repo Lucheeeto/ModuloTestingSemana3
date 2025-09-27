@@ -30,21 +30,48 @@ document.addEventListener('DOMContentLoaded', () => { //cuando la pagina termina
 
     //calcula el digito verificador oficial del rut
     function calcularDV(cuerpo) {
+        // Limpiar el cuerpo de puntos y otros caracteres
+        cuerpo = cuerpo.toString().replace(/\./g, '');
+        
         let suma = 0;
-        let multiplo = 2;
+        let multiplicador = 2;
+        
+        // Recorrer el RUT de derecha a izquierda
         for (let i = cuerpo.length - 1; i >= 0; i--) {
-            suma += multiplo * parseInt(cuerpo.charAt(i), 10);
-            multiplo = multiplo < 7 ? multiplo + 1 : 2;
+            suma += parseInt(cuerpo.charAt(i), 10) * multiplicador;
+            multiplicador = multiplicador < 7 ? multiplicador + 1 : 2;
         }
-        const resto = 11 - (suma % 11);
-        if (resto === 11) return '0';
-        if (resto === 10) return 'K';
-        return String(resto);
+        
+        const resto = suma % 11;
+        const dv = 11 - resto;
+        
+        // Ajustar los casos especiales
+        if (dv === 11) return '0';
+        if (dv === 10) return 'K';
+        return dv.toString();
     }
 
     //pone puntos al rut cada 3 digitos desde la derecha
     function formatearCuerpo(cuerpo) {
-        return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        cuerpo = cuerpo.replace(/\./g, '');
+        
+        if (cuerpo.length <= 3) {
+            return cuerpo;
+        }
+        
+        let resultado = '';
+        let contador = 0;
+        
+        for (let i = cuerpo.length - 1; i >= 0; i--) {
+            resultado = cuerpo[i] + resultado;
+            contador++;
+            
+            if (contador % 3 === 0 && i !== 0) {
+                resultado = '.' + resultado;
+            }
+        }
+        
+        return resultado;
     }
 
     //toma cualquier rut escrito y lo normaliza, valida y separa en partes
@@ -55,17 +82,22 @@ document.addEventListener('DOMContentLoaded', () => { //cuando la pagina termina
         let cuerpo = '';
         let dv = '';
 
-        if (s.endsWith('K')) { //si termina en K, ese es el dv
-            dv = 'K';
-            cuerpo = s.slice(0, -1);
-        } else {
-            if (s.length >= 9) { //si tiene 9 o mas caracteres, asumimos que el ultimo es el dv
-                dv = s.slice(-1);
-                cuerpo = s.slice(0, -1);
-            } else { //si tiene menos, calculamos el dv
+        if (s.length === 1) {
+            if (s === 'K') {
+                return { cuerpo: '', dv: 'K', valido: false, rutKey: '', rutFormateado: '' };
+            } else {
                 cuerpo = s;
                 dv = calcularDV(cuerpo);
             }
+        } else if (s.endsWith('K')) {
+            dv = 'K';
+            cuerpo = s.slice(0, -1);
+        } else if (s.length <= 2) {
+            cuerpo = s;
+            dv = calcularDV(cuerpo);
+        } else {
+            dv = s.slice(-1);
+            cuerpo = s.slice(0, -1);
         }
 
         if (!/^\d+$/.test(cuerpo) || cuerpo.length < 1) {
@@ -74,8 +106,8 @@ document.addEventListener('DOMContentLoaded', () => { //cuando la pagina termina
 
         const dvCalc = calcularDV(cuerpo);
         const valido = dv === dvCalc;
-        const rutFormateado = `${formatearCuerpo(cuerpo)}-${dv}`;
-        const rutKey = `${cuerpo}${dv}`; //clave sin puntos ni guion
+        const rutFormateado = `${formatearCuerpo(cuerpo)}-${dvCalc}`;
+        const rutKey = `${cuerpo}${dvCalc}`;
 
         return { cuerpo, dv, valido, rutKey, rutFormateado, dvCalc };
     }
@@ -83,14 +115,17 @@ document.addEventListener('DOMContentLoaded', () => { //cuando la pagina termina
     //cuando el campo rut pierde el foco, lo formateamos y corregimos dv si esta mal
     rutInput.addEventListener('blur', () => {
         const info = descomponerRut(rutInput.value);
+        
         if (!info.cuerpo) {
+            if (rutInput.value.trim() !== '') {
+                alert('RUT inválido. Por favor, ingrese un RUT válido.');
+            }
             rutInput.value = '';
             return;
         }
-        const dvUsar = info.dv === info.dvCalc ? info.dv : info.dvCalc;
-        rutInput.value = `${formatearCuerpo(info.cuerpo)}-${dvUsar}`;
+        
+        rutInput.value = info.rutFormateado;
     });
-
     //busqueda en vivo por apellido
     buscarApellido.addEventListener('input', () => {
         const q = buscarApellido.value.trim().toLowerCase();
